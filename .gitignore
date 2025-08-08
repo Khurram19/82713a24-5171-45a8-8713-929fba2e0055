@@ -1,0 +1,30 @@
+# .gitignore for Beufort Energy Project
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment
+.env
+.env.*
+
+# Database/Postgres
+postgres_data/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+
+# Others
+*.sqlite3
+*.db
+
+# VSCode
+.vscode/
+
+*_old.py

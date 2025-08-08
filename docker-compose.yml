@@ -1,0 +1,58 @@
+version: "3.8"
+
+services:
+  # The 'db' service is unchanged
+  db:
+    image: postgres:15-alpine
+    container_name: postgres_db
+    restart: always
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    env_file:
+      - ./.env
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # The 'app' service - now with proper database initialization
+  app:
+    build: .
+    container_name: streamlit_app
+    restart: always
+    environment:
+      ENVIRONMENT: prod
+    env_file:
+      - ./.env
+    ports:
+      - "8501:8501"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: /app/app_startup.sh
+
+  # --- MODIFIED: The 'scheduler' service ---
+  scheduler:
+    build: .
+    container_name: data_scheduler
+    restart: always
+    environment:
+      ENVIRONMENT: prod
+    env_file:
+      - ./.env
+    volumes:
+      - ./output:/app/output
+    depends_on:
+      db:
+        condition: service_healthy
+    command: /app/startup.sh
+
+volumes:
+  postgres_data:

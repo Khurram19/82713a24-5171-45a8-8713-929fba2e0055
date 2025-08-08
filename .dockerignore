@@ -1,0 +1,56 @@
+# Git
+
+.git
+.gitignore
+
+# Docker
+
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Python
+
+**pycache**
+_.pyc
+_.pyo
+\*.pyd
+.Python
+env
+pip-log.txt
+
+# Documentation
+
+\*.md
+!README.md
+
+# IDE
+
+.vscode
+.idea
+
+# OS
+
+.DS_Store
+Thumbs.db
+
+# Local data
+
+postgres_data/
+output/
+_.csv
+_.json
+
+# Environment files (keep .env for production)
+
+.env.local
+.env.example
+
+# Logs
+
+\*.log
+
+# Testing
+
+.pytest_cache
+.coverage
